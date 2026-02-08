@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import Card from './Card';
 import './Board.css';
 
@@ -32,12 +32,16 @@ const Board = ({ onMove, onWin, resetTrigger }) => {
     setDisabled(false);
   }, [resetTrigger]);
 
-  const checkMatch = useCallback(() => {
+  useEffect(() => {
+    if (flippedCards.length !== 2) return;
+
     const [first, second] = flippedCards;
+    setDisabled(true);
+    onMove();
 
     if (first.value === second.value) {
-      setCards((prevCards) =>
-        prevCards.map((card) =>
+      setCards((prev) =>
+        prev.map((card) =>
           card.id === first.id || card.id === second.id
             ? { ...card, isMatched: true }
             : card
@@ -45,21 +49,16 @@ const Board = ({ onMove, onWin, resetTrigger }) => {
       );
       setFlippedCards([]);
       setDisabled(false);
-
-      // Check win condition
-      setCards((prevCards) => {
-        const allMatched = prevCards.every(
-          (card) => card.isMatched || card.id === first.id || card.id === second.id
-        );
-        if (allMatched) {
-          setTimeout(() => onWin(), 500);
+      setCards((prev) => {
+        if (prev.every((c) => c.isMatched || c.id === first.id || c.id === second.id)) {
+          setTimeout(onWin, 500);
         }
-        return prevCards;
+        return prev;
       });
     } else {
       setTimeout(() => {
-        setCards((prevCards) =>
-          prevCards.map((card) =>
+        setCards((prev) =>
+          prev.map((card) =>
             card.id === first.id || card.id === second.id
               ? { ...card, isFlipped: false }
               : card
@@ -69,15 +68,9 @@ const Board = ({ onMove, onWin, resetTrigger }) => {
         setDisabled(false);
       }, 1000);
     }
-  }, [flippedCards, onWin]);
-
-  useEffect(() => {
-    if (flippedCards.length === 2) {
-      setDisabled(true);
-      onMove();
-      checkMatch();
-    }
-  }, [flippedCards, checkMatch, onMove]);
+  // onMove and onWin are stable (useCallback in App) — flippedCards is the only trigger
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flippedCards]);
 
   const handleCardClick = (clickedCard) => {
     if (flippedCards.length < 2) {

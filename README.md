@@ -13,7 +13,7 @@ A beautiful and interactive memory card matching game built with React and Vite.
 - 🔄 **Smooth Animations** - 3D card flip animations
 - ⏱️ **Timer & Move Counter** - Track your performance
 - 🎉 **Win Detection** - Celebration message when you complete the game
-- 📱 **Responsive Design** - Works on desktop and mobile devices
+- 📱 **Mobile-First Design** - Optimized for phones with touch support and fluid layouts
 - ⚡ **Fast & Lightweight** - Built with Vite for optimal performance
 
 ## 🚀 Getting Started
@@ -119,6 +119,14 @@ The game uses gradient color schemes. Modify the gradients in the CSS files:
 - Card colors: `src/components/Card.css`
 - Background: `src/index.css`
 - UI elements: `src/components/GameStats.css`
+
+## 📱 Mobile Support
+
+The game is fully optimized for mobile devices:
+- Cards scale fluidly using `aspect-ratio` and viewport units
+- Layout fills the screen height using `100dvh` with `space-evenly` distribution
+- Board is sized via `min(100%, calc(100dvh - 160px))` to keep cards square on tall screens
+- Touch-optimized buttons and cards with `touch-action: manipulation`
 
 ## 🐛 Known Issues
 

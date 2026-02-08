@@ -1,8 +1,10 @@
 .board {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  padding: 1rem;
+  gap: clamp(0.4rem, 2vw, 1rem);
+  padding: clamp(0.5rem, 2vw, 1rem);
+  width: 100%;
+  max-width: 480px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 15px;
   backdrop-filter: blur(10px);
@@ -11,7 +13,7 @@
 
 @media (max-width: 600px) {
   .board {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
+    width: min(100%, calc(100dvh - 160px));
+    max-width: 100%;
   }
 }

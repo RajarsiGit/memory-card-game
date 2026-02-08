@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Board from './components/Board';
 import GameStats from './components/GameStats';
 import './App.css';
@@ -9,16 +9,14 @@ function App() {
   const [gameStarted, setGameStarted] = useState(false);
   const [resetTrigger, setResetTrigger] = useState(0);
 
-  const handleMove = () => {
+  const handleMove = useCallback(() => {
     setMoves((prev) => prev + 1);
-    if (!gameStarted) {
-      setGameStarted(true);
-    }
-  };
+    setGameStarted(true);
+  }, []);
 
-  const handleWin = () => {
+  const handleWin = useCallback(() => {
     setGameWon(true);
-  };
+  }, []);
 
   const handleRestart = () => {
     setMoves(0);
